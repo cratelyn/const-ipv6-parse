@@ -1,0 +1,19 @@
+[package]
+name = "const-ipv6-parse"
+authors = ["katelyn martin <git@katelyn.world>"]
+description = "Compile-time `Ipv6Addr` parsing."
+license = "MIT"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+
+[dev-dependencies]
+arbitrary = { version = "1",   features = ["derive"]       }
+criterion = { version = "0.8", features = ["html_reports"] }
+getrandom = { version = "0.4"                              }
+proptest  = { version = "1.12"                             }
+
+[[bench]]
+name = "parse"
+harness = false
