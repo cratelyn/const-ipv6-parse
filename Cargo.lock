@@ -204,7 +204,15 @@ name = "const-ipv6-parse"
 version = "0.1.0"
 dependencies = [
  "arbitrary",
+ "const-ipv6-parse-proptest",
  "criterion",
+ "proptest",
+]
+
+[[package]]
+name = "const-ipv6-parse-proptest"
+version = "0.1.0"
+dependencies = [
  "getrandom",
  "proptest",
  "rand",
