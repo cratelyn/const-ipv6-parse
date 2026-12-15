@@ -46,6 +46,12 @@ mod character;
 #[cfg(test)]
 mod tests;
 
+/// Property testing facilities.
+///
+/// This submodule contains interfaces used for writing property tests with the [`proptest`] crate.
+#[cfg(test)]
+mod proptest;
+
 /// Property test suite.
 #[cfg(test)]
 mod proptests;

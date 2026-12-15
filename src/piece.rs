@@ -48,6 +48,13 @@ impl Piece {
         }
     }
 
+    /// Test convenience, wraps `push()` but accepts a `char` argument.
+    #[cfg(test)]
+    pub(crate) fn push_char(&mut self, c: char) -> Option<u16> {
+        let digit = HexadecimalDigit::from_char(c).unwrap();
+        self.push(digit)
+    }
+
     /// Returns this piece as a [`u16`].
     pub(crate) const fn finish(&self) -> u16 {
         let Self { chars, curr } = self;
@@ -85,14 +92,6 @@ impl Piece {
 #[cfg(test)]
 mod piece_reader_tests {
     use super::*;
-
-    impl Piece {
-        /// Test convenience, wraps `push()` but accepts a `char` argument.
-        fn push_char(&mut self, c: char) -> Option<u16> {
-            let digit = HexadecimalDigit::from_char(c).unwrap();
-            self.push(digit)
-        }
-    }
 
     /// Show that the "piece reader" returns a number after pushing four hexadecimal characters.
     #[test]

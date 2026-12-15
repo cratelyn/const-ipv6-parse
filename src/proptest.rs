@@ -1,21 +1,16 @@
-use proptest::{
-    strategy::{self, Strategy},
-    test_runner::TestRunner,
+use {
+    crate::character::HexadecimalDigit,
+    proptest::{
+        arbitrary::Arbitrary,
+        strategy::{self, Strategy, ValueTree},
+        test_runner::{self, TestRng, TestRunner},
+    },
 };
 
-#[derive(Debug)]
-pub struct ValidIpv6AddrStrStrategy {}
+/// Strategy implementations for generating arbitrary [`HexadecimalDigit`]s.
+mod digit;
 
-/// A strategy for generating text segments of an IPv6 address.
-///
-/// This will generate values between `0` and `FFFF`, with and without leading zeroes.
-#[derive(Debug)]
-pub struct ValidIpv6AddrSegmentStrategy {}
-
-impl Strategy for ValidIpv6AddrStrStrategy {
-    type Tree = ();
-    type Value = String;
-    fn new_tree(&self, runner: &mut TestRunner) -> strategy::NewTree<Self> {
-        todo!()
-    }
-}
+/// Strategy implementations for generating arbitrary IPv6 address pieces.
+mod piece;
+#[cfg(test)]
+pub(crate) use self::piece::*;
