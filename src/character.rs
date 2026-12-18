@@ -64,29 +64,6 @@ impl HexadecimalDigit {
         })
     }
 
-    #[cfg(test)]
-    pub(crate) const fn from_u8(i: u8) -> Result<Self, Error> {
-        Ok(match i {
-            0x0 => Self::Zero,
-            0x1 => Self::One,
-            0x2 => Self::Two,
-            0x3 => Self::Three,
-            0x4 => Self::Four,
-            0x5 => Self::Five,
-            0x6 => Self::Six,
-            0x7 => Self::Seven,
-            0x8 => Self::Eight,
-            0x9 => Self::Nine,
-            0xA => Self::Ten,
-            0xB => Self::Eleven,
-            0xC => Self::Twelve,
-            0xD => Self::Thirteen,
-            0xE => Self::Fourteen,
-            0xF => Self::Fifteen,
-            other => return Err(Error::InvalidCharacter(other as char)),
-        })
-    }
-
     pub(crate) const fn to_digit(self) -> u8 {
         match self {
             Self::Zero => 0x00,

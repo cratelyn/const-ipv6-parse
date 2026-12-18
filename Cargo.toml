@@ -8,14 +8,24 @@ edition = "2024"
 
 [features]
 
-[dependencies]
+[workspace]
+members = ["proptest"]
 
-[dev-dependencies]
+[workspace.dependencies]
 arbitrary = { version = "1",   features = ["derive"]       }
 criterion = { version = "0.8", features = ["html_reports"] }
 getrandom = { version = "0.4"                              }
 proptest  = { version = "1.12"                             }
 rand      = { version = "0.10"                             }
+
+[dependencies]
+
+[dev-dependencies]
+arbitrary                 = { version = "1",   features = ["derive"]       }
+criterion                 = { version = "0.8", features = ["html_reports"] }
+proptest                  = { workspace = true                             }
+
+const-ipv6-parse-proptest = { path = "./proptest"                          }
 
 [[bench]]
 name = "parse"

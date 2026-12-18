@@ -1,4 +1,8 @@
-use super::*;
+use proptest::{
+    arbitrary::Arbitrary,
+    strategy::{self, Strategy, ValueTree},
+    test_runner::{TestRng, TestRunner},
+};
 
 impl Arbitrary for Ipv6AddrSegment {
     type Parameters = ();
@@ -12,7 +16,7 @@ impl Arbitrary for Ipv6AddrSegment {
 ///
 /// This consists of a `u16` value, and the number of leading zeroes to print the value with.
 #[derive(Debug)]
-pub(crate) struct Ipv6AddrSegment {
+pub struct Ipv6AddrSegment {
     leading_zeroes: u8,
     segment: u16,
 }
@@ -21,11 +25,11 @@ pub(crate) struct Ipv6AddrSegment {
 ///
 /// This will generate values between `0` and `FFFF`, with and without leading zeroes.
 #[derive(Debug)]
-pub(crate) struct Ipv6AddrSegmentStrategy {}
+pub struct Ipv6AddrSegmentStrategy {}
 
 /// A value tree for exploring the value space of IPv6 address segments.
 #[derive(Debug)]
-pub(crate) struct Ipv6AddrSegmentValueTree {
+pub struct Ipv6AddrSegmentValueTree {
     /// The number of leading zeroes to print the segment with.
     leading_zeroes: u8,
     /// The address segment in `u16`-form.
@@ -127,28 +131,31 @@ impl Ipv6AddrSegmentValueTree {
     const P_LEADING_ZERO: f64 = 0.01;
 }
 
-#[cfg(test)]
 impl Ipv6AddrSegment {
     /// Returns the segment as a u16.
-    pub(crate) fn to_u16(&self) -> u16 {
+    pub fn to_u16(&self) -> u16 {
         self.segment
     }
+}
 
+impl std::fmt::Display for Ipv6AddrSegment {
     /// Convert a generated segment into a string with the prescribed number of leading zeroes.
     ///
     /// # Panics
     ///
-    /// This function panics if the arguments is more than 3, which likely indicates a bug.
-    pub(crate) fn to_string(self) -> String {
+    /// In debug builds, this function panics if more than 3 leading zeroes
+    /// are set, which likely indicates a bug.
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
         let Self {
             segment,
             leading_zeroes,
         } = self;
+
         match leading_zeroes {
-            0 => format!("{segment:X}"),
-            1 => format!("{segment:02X}"),
-            2 => format!("{segment:03X}"),
-            3 => format!("{segment:04X}"),
+            0 => f.write_fmt(format_args!("{segment:X}")),
+            1 => f.write_fmt(format_args!("{segment:02X}")),
+            2 => f.write_fmt(format_args!("{segment:03X}")),
+            3 => f.write_fmt(format_args!("{segment:04X}")),
             _ => panic!("cannot include more than 3 leading zeroes"),
         }
     }

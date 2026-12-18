@@ -1,6 +1,6 @@
 use {
-    crate::proptest::*,
-    ::proptest::{prelude::*, test_runner::TestCaseResult},
+    const_ipv6_parse_proptest::*,
+    proptest::{prelude::*, test_runner::TestCaseResult},
 };
 
 /// A property test that shows [`parse()`][crate::parse] handles all valid values.
@@ -10,14 +10,15 @@ mod address {
     proptest! {
         #[test]
         fn can_parse_all_valid_addresses(
-            addr in any::<crate::proptest::Ipv6Addr>()
+            addr in any::<const_ipv6_parse_proptest::Ipv6Addr>()
         ) {
             can_parse_all_valid_addresses_(addr)?
         }
     }
 
-    fn can_parse_all_valid_addresses_(addr: crate::proptest::Ipv6Addr) -> TestCaseResult {
+    fn can_parse_all_valid_addresses_(addr: const_ipv6_parse_proptest::Ipv6Addr) -> TestCaseResult {
         let addr = addr.to_string();
+        println!("parsing addr='{addr}'");
         let parsed = crate::parse(&addr);
 
         prop_assert!(

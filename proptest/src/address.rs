@@ -1,4 +1,14 @@
-use {super::*, crate::constants::NUM_PIECES};
+use {
+    crate::{
+        constants::NUM_PIECES,
+        piece::{Ipv6AddrSegment, Ipv6AddrSegmentStrategy},
+    },
+    proptest::{
+        arbitrary::Arbitrary,
+        strategy::{NewTree, Strategy, ValueTree},
+        test_runner::TestRunner,
+    },
+};
 
 impl Arbitrary for Ipv6Addr {
     type Parameters = ();
@@ -17,31 +27,32 @@ impl Arbitrary for Ipv6Addr {
 
 /// A structure representing a collection of 8 arbitrary IPv6 address segments.
 #[derive(Debug)]
-pub(crate) struct Ipv6Addr {
+pub struct Ipv6Addr {
     segments: [Ipv6AddrSegment; NUM_PIECES],
 }
 
 /// A strategy for generating arbitrary IPv6 addresses.
 #[derive(Debug)]
-pub(crate) struct Ipv6AddrStrategy {
+pub struct Ipv6AddrStrategy {
     strategies: [<Ipv6AddrSegment as Arbitrary>::Strategy; NUM_PIECES],
 }
 
 /// A value tree for exploring the value space of IPv6 addresses.
-pub(crate) struct Ipv6AddrValueTree {
+pub struct Ipv6AddrValueTree {
     trees: [<Ipv6AddrSegmentStrategy as Strategy>::Tree; NUM_PIECES],
 }
 
-impl Ipv6Addr {
-    pub(crate) fn to_string(self) -> String {
+impl std::fmt::Display for Ipv6Addr {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
         const COLON: &str = ":";
         let Self { segments } = self;
 
-        segments
+        let s = segments
             .into_iter()
-            .map(Ipv6AddrSegment::to_string)
+            .map(|s| s.to_string())
             .collect::<Vec<_>>()
-            .join(COLON)
+            .join(COLON);
+        f.write_str(&s)
     }
 }
 
@@ -49,7 +60,7 @@ impl Strategy for Ipv6AddrStrategy {
     type Tree = Ipv6AddrValueTree;
     type Value = Ipv6Addr;
 
-    fn new_tree(&self, runner: &mut TestRunner) -> strategy::NewTree<Self> {
+    fn new_tree(&self, runner: &mut TestRunner) -> NewTree<Self> {
         let Self { strategies } = self;
 
         let mut trees = Vec::with_capacity(NUM_PIECES);
